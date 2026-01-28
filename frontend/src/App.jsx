@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const API_PATH = "/api";
 
 const emptyResult = {
   projectName: "",
@@ -33,7 +33,7 @@ export default function App() {
   );
 
   const fetchFactors = async () => {
-    const response = await fetch(`${API_URL}/api/risk-factors`);
+    const response = await fetch(`${API_PATH}/risk-factors`);
     const payload = await response.json();
     setFactors(payload.data || []);
     if (payload.meta) {
@@ -63,7 +63,7 @@ export default function App() {
     const weightNumber = Number(factorWeight);
 
     try {
-      const response = await fetch(`${API_URL}/api/risk-factors`, {
+      const response = await fetch(`${API_PATH}/risk-factors`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -98,7 +98,7 @@ export default function App() {
         value: value === "" ? "" : Number(value)
       }));
 
-      const response = await fetch(`${API_URL}/api/evaluate`, {
+      const response = await fetch(`${API_PATH}/evaluate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -155,7 +155,7 @@ export default function App() {
     setErrorSummary("");
     setFieldErrors({});
     try {
-      const response = await fetch(`${API_URL}/api/risk-factors`, {
+      const response = await fetch(`${API_PATH}/risk-factors`, {
         method: "DELETE"
       });
       if (!response.ok) {
